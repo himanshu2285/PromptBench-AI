@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-ink text-fg antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  body {
+    background-image:
+      radial-gradient(900px 480px at 12% -8%, rgba(124, 92, 255, 0.13), transparent 60%),
+      radial-gradient(700px 420px at 100% 0%, rgba(56, 189, 248, 0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-[-0.01em];
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-iris-400/70 ring-offset-2 ring-offset-ink;
+  }
+  ::selection {
+    background: rgba(124, 92, 255, 0.35);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #252a42 transparent;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-line bg-ink-800/80 shadow-panel backdrop-blur-[2px];
+  }
+  .panel-head {
+    @apply flex items-center justify-between gap-3 px-5 pt-4 pb-3;
+  }
+  .panel-title {
+    @apply font-display text-[0.95rem] font-semibold text-fg;
+  }
+  .panel-sub {
+    @apply text-xs text-fg-subtle;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-ink-850 px-3 py-2 text-sm text-fg placeholder:text-fg-subtle
+           transition-colors hover:border-line-strong focus:border-iris-400/60 focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium text-fg-muted;
+  }
+  .table-base {
+    @apply w-full text-left text-sm;
+  }
+  .table-base th {
+    @apply border-b border-line px-4 py-2.5 text-xs font-medium text-fg-subtle;
+  }
+  .table-base td {
+    @apply border-b border-line-soft px-4 py-3 align-middle;
+  }
+  .table-base tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .gradient-text {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+  .mark-hallucination {
+    @apply rounded-sm bg-coral-500/15 text-coral-400 underline decoration-coral-400/60 decoration-wavy underline-offset-4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Plotly modebar blends into the dark panels */
+.js-plotly-plot .plotly .modebar {
+  background: transparent !important;
+}
+.js-plotly-plot .plotly .modebar-btn path {
+  fill: #6b6e8c !important;
+}

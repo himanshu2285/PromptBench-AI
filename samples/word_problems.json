@@ -1,0 +1,86 @@
+[
+  {
+    "id": "wp-001",
+    "question": "A train travels 180 km in 2.5 hours. What is its average speed in km/h?",
+    "context": null,
+    "reference": "72 km/h",
+    "category": "math"
+  },
+  {
+    "id": "wp-002",
+    "question": "A shirt costs $40 and is discounted by 25%. What is the sale price?",
+    "context": null,
+    "reference": "$30",
+    "category": "math"
+  },
+  {
+    "id": "wp-003",
+    "question": "If 3 pencils cost $1.20, how much do 10 pencils cost?",
+    "context": null,
+    "reference": "$4",
+    "category": "reasoning"
+  },
+  {
+    "id": "wp-004",
+    "question": "A rectangle has a perimeter of 36 cm and a length of 12 cm. What is its width?",
+    "context": null,
+    "reference": "6 cm",
+    "category": "math"
+  },
+  {
+    "id": "wp-005",
+    "question": "What is 15% of 240?",
+    "context": null,
+    "reference": "36",
+    "category": "math"
+  },
+  {
+    "id": "wp-006",
+    "question": "A tank fills at 8 litres per minute. How many minutes does it take to fill 200 litres?",
+    "context": null,
+    "reference": "25 minutes",
+    "category": "reasoning"
+  },
+  {
+    "id": "wp-007",
+    "question": "Sara is 4 years older than Tom. In 6 years their ages will add up to 40. How old is Tom now?",
+    "context": null,
+    "reference": "12 years old",
+    "category": "math"
+  },
+  {
+    "id": "wp-008",
+    "question": "How many seconds are there in 3.5 hours?",
+    "context": null,
+    "reference": "12,600 seconds",
+    "category": "math"
+  },
+  {
+    "id": "wp-009",
+    "question": "A recipe needs 3 eggs for 12 cookies. How many eggs are needed for 30 cookies?",
+    "context": null,
+    "reference": "7.5 eggs",
+    "category": "reasoning"
+  },
+  {
+    "id": "wp-010",
+    "question": "The average of five numbers is 18. Four of them are 10, 15, 20 and 25. What is the fifth number?",
+    "context": null,
+    "reference": "20",
+    "category": "math"
+  },
+  {
+    "id": "wp-011",
+    "question": "A server handles 1,200 requests per minute. How many requests does it handle in a 24-hour day?",
+    "context": null,
+    "reference": "1,728,000 requests",
+    "category": "math"
+  },
+  {
+    "id": "wp-012",
+    "question": "A model's accuracy improves from 72% to 81%. What is the improvement in percentage points?",
+    "context": null,
+    "reference": "9 percentage points",
+    "category": "reasoning"
+  }
+]

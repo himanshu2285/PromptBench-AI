@@ -1,0 +1,66 @@
+{
+  "name": "Support Ticket Extraction (JSON)",
+  "description": "Structured extraction of name, city and invoice number into JSON. Tests format adherence.",
+  "items": [
+    {
+      "id": "ex-001",
+      "question": "Hi, this is Priya Nair writing from Pune. My invoice #4471 shows the wrong amount.",
+      "context": "Hi, this is Priya Nair writing from Pune. My invoice #4471 shows the wrong amount.",
+      "reference": "{\"name\": \"Priya Nair\", \"city\": \"Pune\", \"invoice\": \"4471\"}",
+      "category": "extraction",
+      "metadata": {
+        "expected_format": "json"
+      }
+    },
+    {
+      "id": "ex-002",
+      "question": "Rahul Mehta (Bengaluru) here — I can't find invoice 9032 in my dashboard.",
+      "context": "Rahul Mehta (Bengaluru) here — I can't find invoice 9032 in my dashboard.",
+      "reference": "{\"name\": \"Rahul Mehta\", \"city\": \"Bengaluru\", \"invoice\": \"9032\"}",
+      "category": "extraction",
+      "metadata": {
+        "expected_format": "json"
+      }
+    },
+    {
+      "id": "ex-003",
+      "question": "Sending this from Chennai. Name: Kavya Iyer. Reference invoice 1188.",
+      "context": "Sending this from Chennai. Name: Kavya Iyer. Reference invoice 1188.",
+      "reference": "{\"name\": \"Kavya Iyer\", \"city\": \"Chennai\", \"invoice\": \"1188\"}",
+      "category": "extraction",
+      "metadata": {
+        "expected_format": "json"
+      }
+    },
+    {
+      "id": "ex-004",
+      "question": "Arjun Shah, Ahmedabad office. Invoice no. 5520 was charged twice.",
+      "context": "Arjun Shah, Ahmedabad office. Invoice no. 5520 was charged twice.",
+      "reference": "{\"name\": \"Arjun Shah\", \"city\": \"Ahmedabad\", \"invoice\": \"5520\"}",
+      "category": "extraction",
+      "metadata": {
+        "expected_format": "json"
+      }
+    },
+    {
+      "id": "ex-005",
+      "question": "Hello from Kolkata! I'm Meera Das and invoice 6604 has the wrong GST number.",
+      "context": "Hello from Kolkata! I'm Meera Das and invoice 6604 has the wrong GST number.",
+      "reference": "{\"name\": \"Meera Das\", \"city\": \"Kolkata\", \"invoice\": \"6604\"}",
+      "category": "extraction",
+      "metadata": {
+        "expected_format": "json"
+      }
+    },
+    {
+      "id": "ex-006",
+      "question": "This is Vikram Rao in Hyderabad; please resend invoice 2079.",
+      "context": "This is Vikram Rao in Hyderabad; please resend invoice 2079.",
+      "reference": "{\"name\": \"Vikram Rao\", \"city\": \"Hyderabad\", \"invoice\": \"2079\"}",
+      "category": "extraction",
+      "metadata": {
+        "expected_format": "json"
+      }
+    }
+  ]
+}
