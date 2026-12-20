@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 :root {
+  --font-display: "Sora";
+  --font-body: "IBM Plex Sans";
+  --font-mono: "IBM Plex Mono";
+}
+
+:root {
   color-scheme: dark;
 }
 
