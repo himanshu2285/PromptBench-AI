@@ -1,0 +1,59 @@
+# Production compose file for a single small server (e.g. AWS EC2 t3.micro / t3.small).
+# Usage on the server:
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Differences from docker-compose.yml:
+#   - Postgres and the API are NOT published to the internet (only the UI on port 80)
+#   - DB password comes from .env (POSTGRES_PASSWORD) instead of being hardcoded
+#   - restart: unless-stopped, so the app comes back after a reboot
+#   - no Ollama (a micro/small instance doesn't have enough RAM for local models;
+#     use GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY in .env instead)
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: promptbench
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: promptbench
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U promptbench"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # no "ports:" -> only reachable by the backend container
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://promptbench:${POSTGRES_PASSWORD}@db:5432/promptbench
+      ENVIRONMENT: production
+      DEFAULT_CONCURRENCY: ${DEFAULT_CONCURRENCY:-2}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Bound to localhost only. To open Swagger (/docs) from your laptop use an SSH tunnel:
+      #   ssh -i key.pem -L 8000:localhost:8000 ubuntu@<EC2-IP>   then open http://localhost:8000/docs
+      - "127.0.0.1:8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000   # the UI proxies /api/* to the backend internally
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:3000"
+
+volumes:
+  pgdata:
