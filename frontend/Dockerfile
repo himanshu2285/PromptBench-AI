@@ -7,6 +7,8 @@ FROM node:20-alpine AS build
 WORKDIR /app
 ARG BACKEND_URL=http://backend:8000
 ENV BACKEND_URL=$BACKEND_URL NEXT_TELEMETRY_DISABLED=1
+# Small servers (1 GB RAM): let the Next.js build use swap instead of stopping at ~450 MB heap
+ENV NODE_OPTIONS=--max-old-space-size=1536
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
