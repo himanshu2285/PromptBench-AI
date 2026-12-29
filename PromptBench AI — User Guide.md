@@ -1,6 +1,6 @@
 # PromptBench AI — User Guide
 
-Dec 21, 2026 · @Anjali
+Dec 21, 2026 · @Himanshu
 
 ## What PromptBench does
 
